@@ -8,7 +8,8 @@ namespace App.Scripts.DI
 {
     public class Startup
     {
-        private static DiContainer _container;
+        private static ServiceContainer _serviceContainer;
+        private static ConfigContainer _configContainer;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
         public static void Initialize()
@@ -19,23 +20,20 @@ namespace App.Scripts.DI
 
         private static void RegisterServices()
         {
-            _container = Object.FindFirstObjectByType<DiContainer>();
+            _serviceContainer = Object.FindFirstObjectByType<ServiceContainer>();
+            _serviceContainer.Initialize();
+            _serviceContainer.Register();
+            
+            _configContainer = Object.FindFirstObjectByType<ConfigContainer>();
+            _configContainer.Initialize();
+            _configContainer.Register();
 
-            _container.Initialize();
-
-            BindServices();
         }
 
         private static async UniTaskVoid InitializeAsync()
         {
-            foreach (var service in _container.ResolveAll<IGameService>()) 
+            foreach (var service in _serviceContainer.ResolveAll<IGameService>()) 
                 await service.InitializeAsync();
-        }
-
-        private static void BindServices()
-        {
-            _container.Bind(new SimpleService());
-            _container.Bind(new SimpleService2());
         }
     }
 }

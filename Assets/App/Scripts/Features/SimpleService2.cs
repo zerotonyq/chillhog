@@ -15,7 +15,12 @@ namespace App.Scripts.Features
         public UniTask InitializeAsync()
         {
             Debug.Log("Initialized" + GetType().Name);
-            var other = DiContainer.Instance.Resolve<SimpleService>();
+            var other = ServiceContainer.Instance.Resolve<SimpleService>();
+            var config = ConfigContainer.Instance.Resolve<SimpleConfig>();
+            
+            if(config != null)
+                Debug.Log("Injected" + config.GetType().Name);
+                
             
             if(other != null)
                 Debug.Log("Injected" + other.GetType().Name);

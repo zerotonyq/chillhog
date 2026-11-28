@@ -6,5 +6,10 @@ namespace App.Scripts.Common.Services
     public interface IGameService : IDisposable
     {
         UniTask InitializeAsync();
+
+        void IDisposable.Dispose()
+        {
+            
+        }
     }
 }
